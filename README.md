@@ -1,5 +1,21 @@
-# iitr_capstone
-Repository for AI/ML course from IIT Roorkee
+# Shipment Delay Prediction and Hub Segmentation
+
+Capstone project for the AI/ML Certification Program at IIT Roorkee.
+
+**Problem:** Courier shipments are often delayed, and the delays are hard to anticipate. This project frames delivery risk as three machine learning tasks: predicting delivery time (regression), flagging parcels likely to arrive late (classification), and grouping hubs by risk (clustering).
+
+**Data:** A synthetic dataset of 1,200 parcels, about 23% of them delayed. It is simulated, not real courier data.
+
+**Models:**
+- Regression: Linear Regression compared with Gradient Boosting, using 5-fold cross-validation.
+- Classification: Random Forest with grid search, randomized search and threshold tuning.
+- Clustering: K-means on 24 hubs, grouped into 3 segments.
+
+**Headline results:**
+- Delivery time: Gradient Boosting reached a cross-validated R² of 0.935 (RMSE about 4.9 hours), against a baseline R² of -0.02.
+- Late-parcel alerts: Random Forest reached a test F1 of 0.72 with 0.76 recall.
+- Hubs: 8 high-risk hubs were identified, with delay rates of 20-62%.
+
 All numbers below are copied from the output files in `outputs/`.
 
 ## PART A
@@ -100,7 +116,7 @@ From a fresh clone, run these commands in order:
 4. `python ./src/shipment_prep.py` 
 5. `python ./part_a_clean_eda.py`
 6. `python ./part_b_regression.py`
-7. `python ./part_c_classfication.py`
+7. `python ./part_c_classification.py`
 8. `python ./part_d_segments.py`
 9. `python ./package_model.py`
 10. `python ./predict_delay.py`
