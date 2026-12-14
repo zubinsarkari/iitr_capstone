@@ -104,10 +104,12 @@ LinearRegression won with RMSE = 4.8912 hours (R² 0.9313).
 - Honest reading: The test set has only 41 delayed parcels, so one parcel changes recall by about 0.024. The drop from 0.8333 to 0.7561 is about 3 parcels, which is within the range expected from sampling noise, so I would not read it as evidence that the model got worse. The 0.80 target was still not reached on the test rows.
 
 ## PART D
+**Hub segments** (`hub_segments.csv`, `hub_profile.csv`)
+K-means on the 24 hubs gives three segments of 9, 8 and 7 hubs, each with its own operations playbook.
 
 ## How to run
 
-# python version : 3.14.3
+# Python version : 3.14.3
 
 From a fresh clone, run these commands in order:
 1. Create venv : `python3 -m venv .venv`
@@ -152,7 +154,7 @@ Notes:
 - Needing hub-manager escalation: 6 of those flagged.
 
 
-- **Why K = 3** (`part_d_separation.csv`)
+**Why K = 3** (`part_d_separation.csv`)
 - The biggest gain in the across-to-within ratio comes from K = 2 to K = 3 (2.8940 to 5.3928); after that the gains shrink (6.3047 at K = 4 and 6.8866 at K = 5). The higher ratios at K = 4 and K = 5 come from splitting off clusters of fewer than 6 hubs (sizes 8-7-5-4 and 8-7-4-3-2), which are too small to carry their own playbook. K = 3 gives 9-8-7 and matches the three playbooks operations runs, so I kept it.
 
 ## Production plan
